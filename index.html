@@ -44,7 +44,7 @@ nav a:hover,nav a.cur{color:var(--ink)}
   <div class="wrap">
     <a class="logo" href="#top"><span class="dot"></span>한양영화제 <small>22 · R.E.C</small></a>
     <nav>
-      <a href="#films">상영작</a><a href="#live">라이브</a><a href="#program">섹션</a><a href="#info">안내</a>
+      <a href="#films">상영작</a><a href="#live">라이브</a><a href="#program">섹션</a><a href="#news">소식</a><a href="#info">안내</a><a href="https://www.instagram.com/hyufilm_festival/" target="_blank" rel="noopener">Instagram ↗</a>
     </nav>
   </div>
 </header>
@@ -105,6 +105,7 @@ nav a:hover,nav a.cur{color:var(--ink)}
   <div class="heroBar">
     <a class="btn solid" href="#films">상영작 보기</a>
     <a class="btn" href="#live">현장 생중계</a>
+    <a class="btn" href="https://www.instagram.com/hyufilm_festival/" target="_blank" rel="noopener">공식 인스타그램 ↗</a>
   </div>
 </section>
 
@@ -214,6 +215,26 @@ nav a:hover,nav a.cur{color:var(--ink)}
 footer{border-top:1px solid var(--line);padding:32px max(5vw,16px) 48px;color:var(--dim);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 </style>
+<style>
+#news{background:var(--bg2);border-block:1px solid var(--line)}
+.newsTop{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:24px}
+.feed{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.feed>div{flex:0 0 min(340px,86vw);scroll-snap-align:start;min-width:0}
+.feed .instagram-media{min-width:0!important;width:100%!important;margin:0!important;border-radius:4px!important}
+.feed a.ph{display:grid;place-items:center;aspect-ratio:4/5;border:1px solid var(--line);border-radius:4px;color:var(--dim);text-decoration:none;font-size:15px}
+.feedNav{display:flex;gap:8px}
+.feedNav button{width:44px;height:44px;border:1px solid var(--line);background:none;border-radius:2px}
+</style>
+<section class="band" id="news">
+  <div class="wrap">
+    <div class="newsTop">
+      <div><h2>소식</h2><p class="sub" style="margin:0">영화제 공식 인스타그램 @hyufilm_festival 최근 게시물</p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><div class="feedNav"><button id="fPrev" aria-label="이전 게시물">←</button><button id="fNext" aria-label="다음 게시물">→</button></div><a class="btn" href="https://www.instagram.com/hyufilm_festival/" target="_blank" rel="noopener">인스타그램에서 전체 보기 ↗</a></div>
+    </div>
+    <div class="feed" id="feed"></div>
+  </div>
+</section>
+
 <section class="band" id="info">
   <div class="wrap">
     <h2>관람 안내</h2>
@@ -229,7 +250,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <footer>
   <div class="wrap">
     <span>2026 제22회 한양영화제 · 주최 한양대학교 연극영화학과</span>
-    <span><a href="https://www.instagram.com/hyufilm_festival/">Instagram @hyufilm_festival</a></span>
+    <span><a href="https://www.instagram.com/hyufilm_festival/" target="_blank" rel="noopener">Instagram @hyufilm_festival</a></span>
   </div>
 </footer>
 
@@ -374,6 +395,14 @@ function route(){const h=location.hash.slice(1),f=FILMS.find(x=>x.id===h);
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+h));}
 window.addEventListener('hashchange',route);
 
+/* 소식: 인스타그램 게시물 주소의 /p/ 뒤 코드를 최신순으로. 새 게시물이 올라오면 맨 앞에 추가 */
+const IG_POSTS=["Dg-x02lk9_Q", "Dg3qe2KPAVG", "Dg3qbOsvZSZ", "Dg3qX13vlDp", "Dg3qTz6PXKY", "Dg3qQi9vGE-"];
+function feed(){
+ $('#feed').innerHTML=IG_POSTS.map(c=>{c=String(c).replace(/[^A-Za-z0-9_-]/g,'');return `<div><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/${c}/" data-instgrm-version="14" data-instgrm-captioned style="background:#fff;border:0;margin:0;width:100%"><a class="ph" href="https://www.instagram.com/p/${c}/" target="_blank" rel="noopener">게시물 보기 ↗</a></blockquote></div>`}).join('');
+ const sc=document.createElement('script');sc.async=true;sc.src='https://www.instagram.com/embed.js';sc.onload=()=>{try{window.instgrm&&window.instgrm.Embeds.process()}catch(e){}};document.body.appendChild(sc);
+}
+const fs=d=>{const f=$('#feed'),w=f.firstElementChild?f.firstElementChild.getBoundingClientRect().width+20:340;f.scrollBy({left:d*w,behavior:'smooth'})};
+$('#fPrev').onclick=()=>fs(-1);$('#fNext').onclick=()=>fs(1);
 let LOADERR=false;
 async function boot(){
  if(MODE==='youtube'&&window.HYFF_API){
@@ -383,7 +412,7 @@ async function boot(){
    FILMS=r.films.map((f,i)=>({id:String(f.id).replace(/[^A-Za-z0-9-]/g,''),no:String(i+1).padStart(2,'0'),sec:+f.sec,t:String(f.t||''),g:'',m:+f.m||0,r:'',d:String(f.d||''),s:String(f.s||''),yt:String(f.yt||'').replace(/[^A-Za-z0-9_-]/g,''),adv:String(f.adv||'')}));
   }catch(e){LOADERR=true}
  }
- chips();grid();blocks();route();
+ chips();grid();blocks();feed();route();
 }
 boot();
 }
