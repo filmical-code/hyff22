@@ -1,0 +1,1 @@
+window.HYFF_API = '';
