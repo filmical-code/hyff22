@@ -44,7 +44,7 @@ nav a:hover,nav a.cur{color:var(--ink)}
   <div class="wrap">
     <a class="logo" href="#top"><span class="dot"></span>한양영화제 <small>22 · R.E.C</small></a>
     <nav>
-      <a href="#films">상영작</a><a href="#program">섹션</a><a href="#news">소식</a><a href="#info">안내</a><a href="https://www.instagram.com/hyufilm_festival/" target="_blank" rel="noopener">Instagram ↗</a>
+      <a href="#films">상영작</a><a href="#live">12.19 현장</a><a href="#program">섹션</a><a href="#news">소식</a><a href="#info">안내</a><a href="https://www.instagram.com/hyufilm_festival/" target="_blank" rel="noopener">Instagram ↗</a>
     </nav>
   </div>
 </header>
@@ -118,7 +118,7 @@ nav a:hover,nav a.cur{color:var(--ink)}
   <div><b>22편</b><span>1–4학년 워크샵 · 대학원 5개 섹션</span></div>
   <div><b>무료</b><span>가입 없이 누구나 관람</span></div>
   <div><b>5일</b><span>12.16 15:00 – 12.20 자정까지 공개</span></div>
-  <div><b>12.19</b><span>IT/BT관 B1 시사실 현장 상영</span></div>
+  <div><b>12.19</b><span>13편 현장 상영 · 12:10 – 18:30 · IT/BT관 B1 시사실</span></div>
 </div>
 
 <style>
@@ -164,10 +164,29 @@ nav a:hover,nav a.cur{color:var(--ink)}
 .blk li a{text-decoration:none}.blk li a:hover{text-decoration:underline}
 .blk .btn{margin-top:16px;width:100%;justify-content:center}
 </style>
+<style>
+.tt{border-top:1px solid var(--line)}
+.ttS{display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:8px 32px;padding:22px 0;border-bottom:1px solid var(--line)}
+.ttS h3{margin:0;font-size:22px}
+.ttS .t{font-family:var(--hud);color:var(--dim);font-size:14px;margin-top:4px}
+.ttS ol{list-style:none;margin:0;padding:0}
+.ttS li{display:grid;grid-template-columns:1fr minmax(90px,auto) 48px;gap:12px;padding:6px 0;align-items:baseline}
+.ttS li a{text-decoration:none;font-weight:500}.ttS li a:hover{text-decoration:underline}
+.ttS li span{color:var(--dim);font-size:15px}.ttS li em{font-style:normal;font-family:var(--hud);color:var(--dim);font-size:14px;text-align:right}
+@media(max-width:640px){.ttS{grid-template-columns:1fr}}
+</style>
+<section class="band" id="live">
+  <div class="wrap">
+    <h2>12.19 현장 상영</h2>
+    <p class="sub">2026.12.19(토) · 한양대학교 IT/BT관 지하 1층 시사실 · 13편 상영과 GV, 시상식</p>
+    <div class="tt" id="tt"></div>
+  </div>
+</section>
+
 <section class="band" id="program">
   <div class="wrap">
     <h2>섹션</h2>
-    <p class="sub">섹션 단위로 이어서 볼 수 있습니다. 12.19 현장 상영도 이 순서로 진행합니다.</p>
+    <p class="sub">온라인 상영은 학년별 섹션 단위로 이어서 볼 수 있습니다. 12.19 현장 상영 순서는 위 타임테이블을 따릅니다.</p>
     <div class="blocks" id="blocks"></div>
   </div>
 </section>
@@ -281,21 +300,30 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const MODE=(document.documentElement.dataset.mode||'demo');
 const PREVIEW=document.documentElement.dataset.preview==='1'||/[?&]preview\b/.test(location.search); // 사무국 사전 점검용: 공개 기간 밖에서도 재생
 const SECTIONS=['1학년 워크샵','2학년 워크샵','3학년 워크샵','4학년 워크샵','대학원'];
-let FILMS=[{"id": "film-01", "no": "01", "sec": 0, "t": "도망친 곳에 낙원이 없다는 건 도망쳐본적 없는 사람들이나 하는 얘기니까", "g": "", "m": 6, "r": "", "d": "변유정", "s": "", "yt": "wOjyBf5heqU", "adv": ""}, {"id": "film-02", "no": "02", "sec": 0, "t": "추락주의", "g": "", "m": 9, "r": "", "d": "신예진", "s": "", "yt": "Hmf2F_IV7oI", "adv": ""}, {"id": "film-03", "no": "03", "sec": 0, "t": "남은벼꽃", "g": "", "m": 8, "r": "", "d": "담서영", "s": "", "yt": "b0iiaszN-Rk", "adv": ""}, {"id": "film-04", "no": "04", "sec": 0, "t": "쮸악칫킷", "g": "", "m": 7, "r": "", "d": "박지원", "s": "", "yt": "5QOREdmJQl0", "adv": ""}, {"id": "film-05", "no": "05", "sec": 0, "t": "우주와 하늘의 궤도", "g": "", "m": 9, "r": "", "d": "박정은, 정시온, 강은우", "s": "", "yt": "nHi4odZW6Ww", "adv": ""}, {"id": "film-06", "no": "06", "sec": 0, "t": "회고록", "g": "", "m": 6, "r": "", "d": "백지원", "s": "", "yt": "tTBk4ByMrlo", "adv": ""}, {"id": "film-07", "no": "07", "sec": 1, "t": "numbers man", "g": "", "m": 13, "r": "", "d": "anna mary thomas", "s": "", "yt": "bnnXdRcKT3Q", "adv": ""}, {"id": "film-08", "no": "08", "sec": 1, "t": "스킨", "g": "", "m": 12, "r": "", "d": "박경은", "s": "", "yt": "H450HVF9uLE", "adv": ""}, {"id": "film-09", "no": "09", "sec": 1, "t": "꿈의 방", "g": "", "m": 13, "r": "", "d": "김주원", "s": "", "yt": "Esd6bhcLIeA", "adv": ""}, {"id": "film-10", "no": "10", "sec": 1, "t": "댐 앞에서", "g": "", "m": 21, "r": "", "d": "호라윤", "s": "", "yt": "xw0go6UEtkA", "adv": ""}, {"id": "film-11", "no": "11", "sec": 1, "t": "각자의 집", "g": "", "m": 18, "r": "", "d": "안서연", "s": "", "yt": "b3YcoYdHX5Y", "adv": ""}, {"id": "film-12", "no": "12", "sec": 2, "t": "점배네버다이", "g": "", "m": 15, "r": "", "d": "최세영", "s": "", "yt": "fqIsrmpCVFs", "adv": ""}, {"id": "film-13", "no": "13", "sec": 2, "t": "테이킹", "g": "", "m": 26, "r": "", "d": "이준석", "s": "", "yt": "G4MFWNOGQmc", "adv": ""}, {"id": "film-14", "no": "14", "sec": 2, "t": "우주인턴", "g": "", "m": 13, "r": "", "d": "김유나", "s": "", "yt": "NrF6mFb6KEw", "adv": ""}, {"id": "film-15", "no": "15", "sec": 3, "t": "일상연기", "g": "", "m": 28, "r": "", "d": "안은호", "s": "", "yt": "fQCfHJnrA2s", "adv": ""}, {"id": "film-16", "no": "16", "sec": 3, "t": "유령의 몸", "g": "", "m": 20, "r": "", "d": "이서원", "s": "", "yt": "FRawlU-aTfQ", "adv": ""}, {"id": "film-17", "no": "17", "sec": 3, "t": "얽힌 뿌리는 하나의 나무가 된다", "g": "", "m": 24, "r": "", "d": "김민엽", "s": "", "yt": "DWr8C2MzlV0", "adv": ""}, {"id": "film-18", "no": "18", "sec": 4, "t": "그는 담배를 피우지 않는다", "g": "", "m": 13, "r": "", "d": "이강령", "s": "", "yt": "7yHgJacx2xo", "adv": ""}, {"id": "film-19", "no": "19", "sec": 4, "t": "속삭이는 바람", "g": "", "m": 25, "r": "", "d": "류쉬안", "s": "", "yt": "991ktL8mIKw", "adv": ""}, {"id": "film-20", "no": "20", "sec": 4, "t": "도매시장", "g": "", "m": 20, "r": "", "d": "양쯔웨이", "s": "", "yt": "X8dabG_7Tp0", "adv": ""}, {"id": "film-21", "no": "21", "sec": 4, "t": "소속없는사람", "g": "", "m": 20, "r": "", "d": "롄한린", "s": "", "yt": "X09VwdPhtGs", "adv": ""}, {"id": "film-22", "no": "22", "sec": 4, "t": "그들의 오로라", "g": "", "m": 21, "r": "", "d": "이로유", "s": "", "yt": "1RGb3e8AREM", "adv": ""}];
+let FILMS=[{"id": "film-01", "no": "01", "sec": 0, "t": "도망친 곳에 낙원이 없다는 건 도망쳐본적 없는 사람들이나 하는 얘기니까", "g": "", "m": 6, "r": "", "d": "변유정", "s": "", "yt": "wOjyBf5heqU", "adv": ""}, {"id": "film-02", "no": "02", "sec": 0, "t": "추락주의", "g": "", "m": 9, "r": "", "d": "신예진", "s": "", "yt": "Hmf2F_IV7oI", "adv": ""}, {"id": "film-03", "no": "03", "sec": 0, "t": "남은벼꽃", "g": "", "m": 8, "r": "", "d": "담서영", "s": "", "yt": "b0iiaszN-Rk", "adv": ""}, {"id": "film-04", "no": "04", "sec": 0, "t": "쮸악칫킷", "g": "", "m": 7, "r": "", "d": "박지원", "s": "", "yt": "5QOREdmJQl0", "adv": ""}, {"id": "film-05", "no": "05", "sec": 0, "t": "우주와 하늘의 궤도", "g": "", "m": 9, "r": "", "d": "박정은, 정시온, 강은우", "s": "", "yt": "nHi4odZW6Ww", "adv": ""}, {"id": "film-06", "no": "06", "sec": 0, "t": "회고록", "g": "", "m": 6, "r": "", "d": "백지원", "s": "", "yt": "tTBk4ByMrlo", "adv": ""}, {"id": "film-07", "no": "07", "sec": 1, "t": "numbers man", "g": "", "m": 13, "r": "", "d": "Anna Mary Thomas", "s": "", "yt": "bnnXdRcKT3Q", "adv": ""}, {"id": "film-08", "no": "08", "sec": 1, "t": "스킨", "g": "", "m": 12, "r": "", "d": "박경은", "s": "", "yt": "H450HVF9uLE", "adv": ""}, {"id": "film-09", "no": "09", "sec": 1, "t": "꿈의 방", "g": "", "m": 13, "r": "", "d": "김주원", "s": "", "yt": "Esd6bhcLIeA", "adv": ""}, {"id": "film-10", "no": "10", "sec": 1, "t": "댐 앞에서", "g": "", "m": 21, "r": "", "d": "호라윤", "s": "", "yt": "xw0go6UEtkA", "adv": ""}, {"id": "film-11", "no": "11", "sec": 1, "t": "각자의 집", "g": "", "m": 18, "r": "", "d": "안서연", "s": "", "yt": "b3YcoYdHX5Y", "adv": ""}, {"id": "film-12", "no": "12", "sec": 2, "t": "점배네버다이", "g": "", "m": 15, "r": "", "d": "최세영", "s": "", "yt": "fqIsrmpCVFs", "adv": ""}, {"id": "film-13", "no": "13", "sec": 2, "t": "테이킹", "g": "", "m": 26, "r": "", "d": "이준석", "s": "", "yt": "G4MFWNOGQmc", "adv": ""}, {"id": "film-14", "no": "14", "sec": 2, "t": "우주인턴", "g": "", "m": 13, "r": "", "d": "김유나", "s": "", "yt": "NrF6mFb6KEw", "adv": ""}, {"id": "film-15", "no": "15", "sec": 3, "t": "일상연기", "g": "", "m": 28, "r": "", "d": "안은호", "s": "", "yt": "fQCfHJnrA2s", "adv": ""}, {"id": "film-16", "no": "16", "sec": 3, "t": "유령의 몸", "g": "", "m": 20, "r": "", "d": "이서원", "s": "", "yt": "FRawlU-aTfQ", "adv": ""}, {"id": "film-17", "no": "17", "sec": 3, "t": "얽힌 뿌리는 하나의 나무가 된다", "g": "", "m": 24, "r": "", "d": "김민엽", "s": "", "yt": "DWr8C2MzlV0", "adv": ""}, {"id": "film-18", "no": "18", "sec": 4, "t": "그는 담배를 피우지 않는다", "g": "", "m": 13, "r": "", "d": "이강령", "s": "", "yt": "7yHgJacx2xo", "adv": ""}, {"id": "film-19", "no": "19", "sec": 4, "t": "속삭이는 바람", "g": "", "m": 25, "r": "", "d": "류쉬안", "s": "", "yt": "991ktL8mIKw", "adv": ""}, {"id": "film-20", "no": "20", "sec": 4, "t": "도매시장", "g": "", "m": 20, "r": "", "d": "양쯔웨이", "s": "", "yt": "X8dabG_7Tp0", "adv": ""}, {"id": "film-21", "no": "21", "sec": 4, "t": "소속없는사람", "g": "", "m": 20, "r": "", "d": "롄한린", "s": "", "yt": "X09VwdPhtGs", "adv": ""}, {"id": "film-22", "no": "22", "sec": 4, "t": "그들의 오로라", "g": "", "m": 21, "r": "", "d": "이로유", "s": "", "yt": "1RGb3e8AREM", "adv": ""}];
 const OPEN=new Date(2026,11,16,15,0), END=new Date(2026,11,21,0,0);
 
 function art(i){const r=n=>((Math.sin((i+1)*97.13+n*13.7)+1)/2);
  const x1=20+r(1)*60,y1=20+r(2)*40,x2=r(3)*100,y2=50+r(4)*40,l=30+Math.round(r(5)*50),d=5+Math.round(r(6)*15);
  return `radial-gradient(ellipse ${20+r(7)*25}% ${25+r(8)*25}% at ${x1}% ${y1}%,hsl(0 0% ${d}%),transparent 70%),radial-gradient(ellipse 50% 40% at ${x2}% ${y2}%,hsl(0 0% ${l}%),transparent 70%),radial-gradient(ellipse 60% 30% at ${100-x1}% ${100-y2+20}%,hsl(0 0% ${l-15}%),transparent 70%),linear-gradient(${Math.round(r(9)*360)}deg,hsl(0 0% ${18+r(10)*25}%),hsl(0 0% 8%))`}
 
+const LIVE=[
+ {n:'SECTION 1',t:'12:10 – 13:10',m:60,f:[['film-12',15],['film-15',28]],gv:10},
+ {n:'SECTION 2',t:'13:20 – 14:30',m:70,f:[['film-11',18],['film-02',10],['film-09',10],['film-14',12]],gv:10},
+ {n:'SECTION 3',t:'14:40 – 16:00',m:80,f:[['film-16',20],['film-22',20],['film-07',10],['film-13',20]],gv:10},
+ {n:'SECTION 4',t:'16:10 – 17:30',m:80,f:[['film-17',20],['film-19',20],['film-18',10]],gv:10},
+ {n:'시상식 및 종강총회',t:'17:40 – 18:30',m:50,f:[],items:['시상식','종강총회']}];
+const LIVEOF={};LIVE.forEach((s,i)=>s.f.forEach(([id])=>LIVEOF[id]={sec:i,s}));
+function tt(){const el=$('#tt');if(!el)return;el.innerHTML=LIVE.map(s=>`<div class="ttS"><div><h3>${esc(s.n)}</h3><div class="t">${s.t} · 총 ${s.m}분</div></div><ol>${s.f.map(([id,m])=>{const f=FILMS.find(x=>x.id===id);return f?`<li><a href="#${f.id}">${esc(f.t)}</a><span>${esc(f.d)}</span><em>${m}분</em></li>`:''}).join('')}${s.gv?`<li><span style="color:var(--ink)">GV</span><span></span><em>${s.gv}분</em></li>`:''}${(s.items||[]).map(x=>`<li><span style="color:var(--ink)">${x}</span><span></span><em></em></li>`).join('')}</ol></div>`).join('')}
 let genre='전체';
-const genres=['전체',...SECTIONS];
+const LIVECHIP='12.19 현장 상영작';
+const genres=['전체',...SECTIONS,LIVECHIP];
 function chips(){$('#chips').innerHTML=genres.map(g=>`<button class="chip${g===genre?' on':''}" data-g="${g}">${g}</button>`).join('')}
 function grid(){
  const q=$('#q').value.trim(), prog=S.get('prog',{});
- const list=FILMS.filter(f=>(genre==='전체'||SECTIONS[f.sec]===genre)&&(!q||(f.t+f.d).includes(q)));
+ const list=FILMS.filter(f=>(genre==='전체'||SECTIONS[f.sec]===genre||(genre===LIVECHIP&&LIVEOF[f.id]))&&(!q||(f.t+f.d).includes(q)));
  $('#grid').innerHTML=list.length?list.map(f=>{const i=FILMS.indexOf(f),p=prog[f.id];
-  return `<a class="card" href="#${f.id}"><div class="poster"><div class="art" style="background:${art(i)}"></div><span class="pn">${f.no}</span>${f.r?`<span class="pr">${esc(f.r)}</span>`:''}<div class="pt"${f.t.length>16?' style="font-size:clamp(16px,1.5vw,19px)"':''}>${esc(f.t)}</div>${p?`<span class="prog" style="width:${Math.min(100,p.pct)}%"></span>`:''}<div class="play"><i>▶</i></div></div><h3>${esc(f.t)}</h3><p>${[f.d,SECTIONS[f.sec],f.g,f.m+'분'].filter(Boolean).map(esc).join(' · ')}</p></a>`}).join(''):`<p class="empty">${FILMS.length?'검색 결과가 없습니다.':LOADERR?'상영작 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.':'상영작을 준비하고 있습니다. 승인된 작품부터 이곳에 공개됩니다.'}</p>`;
+  return `<a class="card" href="#${f.id}"><div class="poster"><div class="art" style="background:${art(i)}"></div><span class="pn">${f.no}</span>${LIVEOF[f.id]?`<span class="pr">12.19 현장 S${LIVEOF[f.id].sec+1}</span>`:''}<div class="pt"${f.t.length>16?' style="font-size:clamp(16px,1.5vw,19px)"':''}>${esc(f.t)}</div>${p?`<span class="prog" style="width:${Math.min(100,p.pct)}%"></span>`:''}<div class="play"><i>▶</i></div></div><h3>${esc(f.t)}</h3><p>${[f.d,SECTIONS[f.sec],f.g,f.m+'분'].filter(Boolean).map(esc).join(' · ')}</p></a>`}).join(''):`<p class="empty">${FILMS.length?'검색 결과가 없습니다.':LOADERR?'상영작 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.':'상영작을 준비하고 있습니다. 승인된 작품부터 이곳에 공개됩니다.'}</p>`;
 }
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;genre=b.dataset.g;chips();grid()});
 $('#q').addEventListener('input',grid);
@@ -320,7 +348,7 @@ const vid=$('#vid');let cur=null;
 function openFilm(f){
  cur=f;const i=FILMS.indexOf(f);
  $('#pBar').textContent=`${f.no} ${f.t}`;$('#pTitle').textContent=f.t;
- $('#pMeta').textContent=[SECTIONS[f.sec],f.g,f.m+'분',f.r?(f.r==='전체'?'전체관람가':f.r+'세 관람가'):''].filter(Boolean).join(' · ');
+ $('#pMeta').textContent=[SECTIONS[f.sec],f.g,f.m+'분',LIVEOF[f.id]?`12.19 현장 상영 SECTION ${LIVEOF[f.id].sec+1} (${LIVEOF[f.id].s.t})`:'',f.r?(f.r==='전체'?'전체관람가':f.r+'세 관람가'):''].filter(Boolean).join(' · ');
  $('#pSyn').textContent=f.s;
  $('#pCred').innerHTML=(f.adv!==undefined?[['연출',f.d],['지도교수',f.adv],['제작','한양대학교 연극영화학과'],['제작연도','2026']].filter(x=>x[1]):[['연출·각본',f.d],['촬영','○○○'],['편집','○○○'],['출연','○○○, ○○○'],['제작','한양대학교 연극영화학과'],['제작연도','2026']]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
  $('#pNext').textContent=i<FILMS.length-1?(FILMS[i+1].sec===f.sec?'섹션 다음 작품 →':'다음 섹션 →'):'처음으로 →';
@@ -379,7 +407,7 @@ async function boot(){
    FILMS=r.films.map((f,i)=>({id:String(f.id).replace(/[^A-Za-z0-9-]/g,''),no:String(i+1).padStart(2,'0'),sec:+f.sec,t:String(f.t||''),g:'',m:+f.m||0,r:'',d:String(f.d||''),s:String(f.s||''),yt:String(f.yt||'').replace(/[^A-Za-z0-9_-]/g,''),adv:String(f.adv||'')}));
   }catch(e){LOADERR=true}
  }
- chips();grid();blocks();feed();route();
+ chips();grid();tt();blocks();feed();route();
 }
 boot();
 }
